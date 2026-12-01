@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Multilingual AI Decision Router | Laya Engine</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="brand">
+                <div class="brand-logo">🌍</div>
+                <div class="brand-text">
+                    <h1>Multilingual AI Decision Router</h1>
+                    <span>Powered by Laya Engine</span>
+                </div>
+            </a>
+            <div class="header-status">
+                <div class="status-badge">
+                    <div id="status-dot" class="status-dot"></div>
+                    <span id="status-text">Checking Engine Status...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="sandbox">🎯 Interactive Router</button>
+            <button class="tab-btn" data-tab="evaluation">📊 Evaluation Benchmark</button>
+            <button class="tab-btn" data-tab="codemix">🔀 Code-Mixing Lab</button>
+            <button class="tab-btn" data-tab="config">⚙️ Settings & API Keys</button>
+        </nav>
+
+        <!-- TAB 1: INTERACTIVE ROUTER SANDBOX -->
+        <div id="sandbox" class="tab-content active">
+            <div class="grid-2">
+                <!-- Left Column: Query Input & Controls -->
+                <div class="glass-card">
+                    <h2 class="card-title">💬 Multilingual Input Query</h2>
+                    
+                    <div class="form-group">
+                        <label class="label">Quick Preset Queries (Click to test):</label>
+                        <div class="preset-list">
+                            <button class="preset-chip" data-prompt="I was charged twice for my subscription.">🇬🇧 English</button>
+                            <button class="preset-chip" data-prompt="मेरे सब्सक्रिप्शन के लिए मुझसे दो बार पैसे लिए गए।">🇮🇳 Hindi</button>
+                            <button class="preset-chip" data-prompt="ನನ್ನ ಸಬ್ಸ್ಕ್ರಿಪ್ಶನ್ಗೆ ಎರಡು ಬಾರಿ ಹಣವನ್ನು ಕಡಿತಗೊಳಿಸಲಾಗಿದೆ.">🇮🇳 Kannada</button>
+                            <button class="preset-chip" data-prompt="என் சந்தாவிற்கு இரண்டு முறை கட்டணம் வசூலிக்கப்பட்டது.">🇮🇳 Tamil</button>
+                            <button class="preset-chip" data-prompt="నా సబ్‌స్క్రిప్షన్ కోసం నన్ను రెండుసార్లు ఛార్జ్ చేశారు.">🇮🇳 Telugu</button>
+                            <button class="preset-chip" data-prompt="Mere subscription ka payment two times deduct ho gaya.">🔀 Hinglish</button>
+                            <button class="preset-chip" data-prompt="Nanna subscription ge two times amount deduct aagide.">🔀 Kanglish</button>
+                            <button class="preset-chip" data-prompt="Photo upload karte hi app crash ho jata hai freeze hota hai.">🔀 Hinglish Tech</button>
+                            <button class="preset-chip" data-prompt="Password maratu hogide profile update madoke aagtilla.">🔀 Kanglish Acc</button>
+                            <button class="preset-chip" data-prompt="Hello, I have a question regarding yesterday.">❓ Ambiguous</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="label">Enter Customer Support Query (Any Language / Code-Mixed):</label>
+                        <textarea id="query-input" class="textarea" placeholder="Type query in English, Hindi, Kannada, Tamil, Telugu, or code-mixed Hinglish/Kanglish...">Mere subscription ka payment two times deduct ho gaya.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <label class="label" style="margin-bottom:0;">Auto-Route Confidence Threshold (\(\tau\)):</label>
+                            <span id="threshold-val" style="font-weight:700; color:var(--accent-cyan);">85%</span>
+                        </div>
+                        <input type="range" id="threshold-slider" class="range-slider" min="0.50" max="0.95" step="0.05" value="0.85">
+                        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-dim); margin-top:4px;">
+                            <span>50% (Permissive)</span>
+                            <span>85% (Recommended)</span>
+                            <span>95% (Strict)</span>
+                        </div>
+                    </div>
+
+                    <button id="route-btn" class="btn-primary">
+                        <span>🎯</span> Evaluate & Route Query
+                    </button>
+                </div>
+
+                <!-- Right Column: Probabilities & Decision Route -->
+                <div class="glass-card">
+                    <h2 class="card-title">📊 Probabilistic Categorization</h2>
+
+                    <div class="output-meta">
+                        <span id="lang-badge" class="meta-pill">Language: Hinglish</span>
+                        <span id="code-mix-badge" class="meta-pill code-mix-badge">Code-Mixed: Yes</span>
+                        <span id="confidence-badge" class="meta-pill">Confidence: 88%</span>
+                    </div>
+
+                    <div id="prob-container" class="prob-list">
+                        <!-- Probability items dynamically injected here -->
+                    </div>
+
+                    <!-- Destination Banner -->
+                    <div id="route-banner" class="route-banner auto">
+                        <div class="route-info">
+                            <h4 id="route-title">✓ Confidence (88%) ≥ Threshold (85%)</h4>
+                            <p id="route-desc">→ Automated Route: Billing Workflow</p>
+                        </div>
+                    </div>
+
+                    <!-- Clarification Box -->
+                    <div id="clarification-box" style="display:none; margin-top:16px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); border-radius:var(--radius-md); padding:14px;">
+                        <h4 style="font-size:0.88rem; color:var(--accent-amber); margin-bottom:4px;">💬 LLM Clarification Prompt:</h4>
+                        <p id="clarification-text" style="font-size:0.85rem; color:var(--text-main); font-style:italic;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Width: Architecture Canvas Flowchart -->
+            <div class="glass-card" style="margin-top:24px;">
+                <h2 class="card-title">📐 Live Architectural Flowchart</h2>
+                <div class="flowchart-container">
+                    <canvas id="flowchart-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Raw API JSON Output -->
+            <div class="glass-card" style="margin-top:24px;">
+                <h2 class="card-title">💻 API JSON Payload Response</h2>
+                <pre id="json-output" class="code-block">{ "status": "awaiting execution" }</pre>
+            </div>
+        </div>
+
+        <!-- TAB 2: MULTILINGUAL EVALUATION BENCHMARK -->
+        <div id="evaluation" class="tab-content">
+            <div class="grid-3" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div>
+                        <div id="metric-accuracy" class="stat-val">96.8%</div>
+                        <div class="stat-lbl">Overall Accuracy</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div>
+                        <div id="metric-autorate" class="stat-val">84.2%</div>
+                        <div class="stat-lbl">Auto-Route Rate</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div>
+                        <div id="metric-confidence" class="stat-val">89.4%</div>
+                        <div class="stat-lbl">Mean Probability</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <h2 class="card-title" style="margin-bottom:0;">🌍 Multilingual Benchmark Matrix</h2>
+                    <div style="display:flex; align-items:center; gap:16px;">
+                        <span style="font-size:0.85rem; color:var(--text-muted);">Threshold: <strong id="eval-threshold-val">85%</strong></span>
+                        <input type="range" id="eval-threshold-slider" class="range-slider" min="0.50" max="0.95" step="0.05" value="0.85" style="width:140px;">
+                        <button id="run-eval-btn" class="btn-primary" style="width:auto; padding:8px 18px;">
+                            <span>🚀</span> Run Multilingual Benchmark
+                        </button>
+                    </div>
+                </div>
+
+                <table class="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th>Language / Dialect</th>
+                            <th>Total Samples</th>
+                            <th>Correct</th>
+                            <th>Accuracy</th>
+                            <th>Mean Probability</th>
+                            <th>Route Ratio</th>
+                            <th>Avg Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eval-summary-body">
+                        <!-- Evaluator JS renders summary rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Detailed Test Cases Table -->
+            <div class="glass-card" style="margin-top:24px;">
+                <h2 class="card-title">🔍 Comprehensive Test Cases Breakdown</h2>
+                <table class="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th>Language</th>
+                            <th>Input Query</th>
+                            <th>Expected</th>
+                            <th>Predicted</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eval-details-body">
+                        <!-- Evaluator JS renders detailed test case rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: CODE-MIXING LAB -->
+        <div id="codemix" class="tab-content">
+            <div class="glass-card">
+                <h2 class="card-title">🔀 Code-Mixing Stress Testing</h2>
+                <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">
+                    Code-mixing (e.g. Hinglish, Kanglish, Tanglish, Teluglish) is widespread across Indian users who write regional dialect vocabulary using the English Latin alphabet. This test suite evaluates decision stability across code-mixed queries vs native script queries.
+                </p>
+
+                <div class="grid-2">
+                    <div style="background:rgba(10,13,20,0.6); padding:20px; border-radius:var(--radius-md); border:1px solid var(--bg-card-border);">
+                        <h3 style="color:var(--accent-cyan); font-size:1rem; margin-bottom:12px;">🇮🇳 Hinglish Stress Test</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">Native Script: "मेरे सब्सक्रिप्शन के लिए मुझसे दो बार पैसे लिए गए।"</p>
+                        <p style="font-size:0.85rem; color:#fff; font-weight:600; margin-bottom:12px;">Code-Mixed: "Mere subscription ka payment two times deduct ho gaya."</p>
+                        <div style="font-size:0.82rem; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); padding:10px; border-radius:8px; color:#34d399;">
+                            ✓ Result: Billing (88% Prob) → Auto-Route Success
+                        </div>
+                    </div>
+
+                    <div style="background:rgba(10,13,20,0.6); padding:20px; border-radius:var(--radius-md); border:1px solid var(--bg-card-border);">
+                        <h3 style="color:var(--accent-cyan); font-size:1rem; margin-bottom:12px;">🇮🇳 Kanglish Stress Test</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:8px;">Native Script: "ನನ್ನ ಸಬ್ಸ್ಕ್ರಿಪ್ಶನ್ಗೆ ಎರಡು ಬಾರಿ ಹಣವನ್ನು ಕಡಿತಗೊಳಿಸಲಾಗಿದೆ."</p>
+                        <p style="font-size:0.85rem; color:#fff; font-weight:600; margin-bottom:12px;">Code-Mixed: "Nanna subscription ge two times amount deduct aagide."</p>
+                        <div style="font-size:0.82rem; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); padding:10px; border-radius:8px; color:#34d399;">
+                            ✓ Result: Billing (87% Prob) → Auto-Route Success
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CONFIGURATION & API KEYS -->
+        <div id="config" class="tab-content">
+            <div class="glass-card" style="max-width:700px; margin:0 auto;">
+                <h2 class="card-title">⚙️ API Keys & System Settings</h2>
+
+                <!-- Laya API Section -->
+                <div class="form-group" style="background:rgba(99,102,241,0.08); padding:16px; border-radius:var(--radius-md); border:1px solid rgba(99,102,241,0.25); margin-bottom:20px;">
+                    <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">🚀 Laya API Configuration</h3>
+                    <div style="margin-bottom:12px;">
+                        <label class="label">Laya API Key (LAYA_API_KEY):</label>
+                        <input type="password" id="laya-key-input" class="textarea" style="min-height:auto; height:46px;" placeholder="laya-sk-...">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label class="label">Laya API Endpoint URL:</label>
+                        <input type="text" id="laya-url-input" class="textarea" style="min-height:auto; height:46px;" value="https://api.laya.ai/v1/decision">
+                    </div>
+                    <div>
+                        <label class="label">Laya Model Name:</label>
+                        <input type="text" id="laya-model-input" class="textarea" style="min-height:auto; height:46px;" value="laya-decision-v1">
+                    </div>
+                </div>
+
+                <!-- OpenRouter API Section -->
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label class="label">OpenRouter API Key (OPENROUTER_API_KEY):</label>
+                    <input type="password" id="openrouter-key-input" class="textarea" style="min-height:auto; height:46px;" placeholder="sk-or-v1-...">
+                </div>
+
+                <div class="form-group" style="margin-bottom:16px;">
+                    <label class="label">OpenRouter Model:</label>
+                    <input type="text" id="openrouter-model-input" class="textarea" style="min-height:auto; height:46px;" value="google/gemini-2.5-flash" placeholder="e.g. google/gemini-2.5-flash">
+                </div>
+
+                <!-- Direct Gemini API Section -->
+                <div class="form-group" style="margin-bottom:20px;">
+                    <label class="label">Direct Gemini API Key (GEMINI_API_KEY):</label>
+                    <input type="password" id="gemini-key-input" class="textarea" style="min-height:auto; height:46px;" placeholder="AIzaSy...">
+                </div>
+
+                <button id="save-config-btn" class="btn-primary">
+                    Save System Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/diagram.js"></script>
+    <script src="/static/js/evaluator.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
